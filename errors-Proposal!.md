@@ -11,7 +11,12 @@
 
 ## our errors package proposal:
 1. An error should always point to its source!
+1. Since we don't have stack traces for errors, it's important that we have to implement our own way to identify where the error is from
+
     
 ## How we achieve our errors package proposal:
 > 1. An error should always point to its source!
-  - We want to implement `Wrap` and `Unwrap` functionality. we wrap the original errors 
+  - We want to implement `Wrap` functionality. we wrap the error with the wrapper. So recursively going back would give us the original error! 
+
+> 2. it's important that we have to implement our own way to identify where the error is from
+  - We want to introduce `Op` (Operation), which will be a unique identifier to figure out the cause of the error
